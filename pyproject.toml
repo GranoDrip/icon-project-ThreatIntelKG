@@ -1,0 +1,14 @@
+[project]
+name = "icon-project-theatintelkg"
+version = "0.1.0"
+description = "Hybrid ML & Knowledge Graph Cyber Threat Intelligence system - ICon Project (2026–2027)."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "kagglehub>=1.0.3",
+    "matplotlib>=3.11.2",
+    "networkx>=3.7",
+    "owlready2>=0.51",
+    "pandas>=3.1.1",
+    "scikit-learn>=1.9.1",
+]

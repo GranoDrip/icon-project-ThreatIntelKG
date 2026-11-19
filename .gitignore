@@ -1,0 +1,23 @@
+# Ambienti virtuali e uv
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# File di sistema e IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dataset completo
+/data/raw
+
+# Cache
+.ruff_cache
