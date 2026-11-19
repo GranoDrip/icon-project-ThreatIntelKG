@@ -1,10 +1,13 @@
 # TODO: Creare dataset per la demo
 
-# FIXME: Continuare questo commmento 
 """ Eseguendo questo file viene salvato sulla macchina
     il dataset completo destinato all'addestramento dei modelli
-    NB: il dataset serve solo per l'addestramento, per la demo
-    ....
+    che NON viene salvato su Github per via del suo peso
+
+    Il dataset completo viene salvato nella cartella 'raw'
+    
+    NB: il dataset serve solo per l'addestramento, per la demo verranno estratti
+    SOLO dei pezzi dal testing set.
 """
 
 from pathlib import Path
