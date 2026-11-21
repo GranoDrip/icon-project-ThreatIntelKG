@@ -14,12 +14,23 @@ from pathlib import Path
 import shutil
 import kagglehub
 
-download_path = Path(kagglehub.dataset_download("chethuhn/network-intrusion-dataset"))
+
+from pathlib import Path
+import shutil
+import kagglehub
 
 raw_dir = Path("./data/raw")
-raw_dir.mkdir(parents=True, exist_ok=True)
 
-for csv_file in download_path.glob("*.csv"):
-  shutil.copy(csv_file, raw_dir / csv_file.name)
+if raw_dir.exists() and any(raw_dir.iterdir()):
+    print("Dataset presente")
+else:
+    raw_dir.mkdir(parents=True, exist_ok=True)
 
-print(f"Dataset spostato in: {raw_dir.resolve()}")
+    download_path = Path(kagglehub.dataset_download("chethuhn/network-intrusion-dataset"))
+
+    for csv_file in download_path.glob("*.csv"):
+        shutil.move(str(csv_file), str(raw_dir / csv_file.name))
+
+    shutil.rmtree(download_path)
+
+    print(f"Dataset spostato in: {raw_dir.resolve()}")
