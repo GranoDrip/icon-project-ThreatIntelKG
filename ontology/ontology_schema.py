@@ -8,5 +8,25 @@ Qui si costruisce la struttura dell'ontologia tramite owlready2:
 4. Salvataggio dello schema ontologico vuoto in ontology/schema.owl.
 
 """
-import owlready2
+from owlready2 import *
+
+# Istanziare l'ontologia con la funzione get_ontology
+# ontology = ...
+
+# Inserire le classi
+# with ontology:
+#   class classeblabla(Thing):
+#       ...
+#   ...
+
+# Inserire le relazioni
+# with ontology:
+#   class RelazioneInutile(ObjectProperty)
+#        domain = boh
+#        range = bohh
+#   ...
+
+# Inserire gli attributi
+
+# Salvare l'ontologia
 
