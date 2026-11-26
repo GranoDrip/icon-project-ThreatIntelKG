@@ -23,3 +23,4 @@ uv run .\data\get_dataset.py
 ```
 
 ## Utilizzo
+Usare un esempio della demo per vedere il funzionamento di tutto
