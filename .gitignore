@@ -18,6 +18,8 @@ Thumbs.db
 
 # Dataset completo
 /data/raw
+/data/processed/
+/data/processed/*
 
 # Cache
 .ruff_cache
