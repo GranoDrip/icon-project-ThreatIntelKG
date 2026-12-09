@@ -20,6 +20,10 @@ uv sync
 
 # Scarica automaticamente il dataset CIC-IDS2017 tramite kagglehub
 uv run .\data\get_dataset.py
+
+# Esegui il preprocessing
+
+
 ```
 
 ## Utilizzo
