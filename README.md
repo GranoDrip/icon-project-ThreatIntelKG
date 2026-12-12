@@ -20,11 +20,9 @@ uv sync
 
 # Scarica automaticamente il dataset CIC-IDS2017 tramite kagglehub
 uv run .\data\get_dataset.py
-
-# Esegui il preprocessing
-
-
 ```
 
-## Utilizzo
-Usare un esempio della demo per vedere il funzionamento di tutto
+## Azioni da seguire
+1. Dopo aver scaricato il dataset eseguire il **preprocessing**
+2. Eseguire feature selection con: 	`uv run -m data.feature_selection`
+3. 
