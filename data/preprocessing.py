@@ -1,50 +1,52 @@
-import pandas as pd
-from get_dataset import get_dataset
-from pathlib import Path
 import numpy as np
+import pandas as pd
+from pathlib import Path
+from get_dataset import get_dataset
 
 # Controllo se è presente il dataset
 dataset_folder = Path("data/raw")
 
 if not dataset_folder.exists():
-    print("Errore: dataset non presente")
-    print("Esecuzione del download")
+    print("Dataset non presente, avvio download...")
     get_dataset()
 
-# Colonne poco utili per l'apprendimento
-useless_cols = ['Flow ID', 'Source IP', 'Destination IP', 'Timestamp'] 
+useless_cols = [
+    "Flow ID",
+    "Source IP",
+    "Source Port",
+    "Destination IP",
+    "Timestamp",
+    "Fwd Header Length.1",
+]
 
-dfs = [] # Dataframes di pandas
+dfs = []
 
 for file in dataset_folder.glob("*.csv"):
+    df = pd.read_csv(file, encoding="latin1", low_memory=False)
+    df.columns = df.columns.str.strip()
+    df = df.loc[:, ~df.columns.duplicated()]
+    df = df.drop(columns=useless_cols, errors="ignore")
 
-    df = pd.read_csv(file,encoding='latin1') # Leggo il file
-
-    df.columns = df.columns.str.strip() # Normalizzo i nomi delle COLONNE
-
-    df = df.drop(columns=useless_cols, errors='ignore') # rimuovo le colonne poco utili
-
+    # Pulisco subito ogni singolo file prima di unirli
+    df = df.replace([np.inf, -np.inf], np.nan)
+    df = df.dropna()
     dfs.append(df)
 
-porsia = pd.DataFrame(pd.concat(dfs,ignore_index=True))
+porsia = pd.concat(dfs, ignore_index=True)
 
-#pprint(len(porsia.columns.tolist()))
+# Rimuovo il prefisso "Web Attack - " dalle label
+porsia["Label"] = (
+    porsia["Label"]
+    .str.replace(r"^Web Attack\s*[^\x00-\x7F-]*\s*", "", regex=True)
+    .str.strip()
+)
 
-# Nel dataset sono presenti delle label indicate come Web Attack - ...
-# Non ci interessa che sia web, ci interessa capire quale attacco sia quindi tolgo quel pezzo di colonna
-porsia['Label'] = porsia['Label'].str.replace(r'^Web Attack\s*[^\x00-\x7F-]*\s*', '', regex=True).str.strip() 
-
-#pprint(porsia['Label'].unique())
-
-porsia = porsia.replace([np.inf, -np.inf], np.nan)
-
-# Rimuovi righe con valori NaN e duplicati
+# Rimuovo eventuali righe con NaN e duplicati
 porsia = porsia.dropna().drop_duplicates().reset_index(drop=True)
 
-# Verifica finale
 print("Shape finale:", porsia.shape)
-print("Valori nulli residui:", porsia.isna().sum().sum())
+print("Classi presenti:\n", porsia["Label"].value_counts())
 
 output_dir = Path("data/processed")
 output_dir.mkdir(parents=True, exist_ok=True)
-porsia.to_csv(output_dir / "clean_dataset.csv", index=False)
+porsia.to_parquet(output_dir / "clean_dataset.parquet", index=False)
