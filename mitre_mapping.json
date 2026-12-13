@@ -1,0 +1,180 @@
+{
+  "DoS Hulk": {
+    "technique_id": "T1499",
+    "technique_name": "Endpoint Denial of Service",
+    "tactic": "Impact",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      }
+    ]
+  },
+  "PortScan": {
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "tactic": "Discovery",
+    "mitigations": [
+      {
+        "id": "M1031",
+        "name": "Network Intrusion Prevention"
+      },
+      {
+        "id": "M1030",
+        "name": "Network Segmentation"
+      }
+    ]
+  },
+  "DDoS": {
+    "technique_id": "T1498",
+    "technique_name": "Network Denial of Service",
+    "tactic": "Impact",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      }
+    ]
+  },
+  "DoS GoldenEye": {
+    "technique_id": "T1499",
+    "technique_name": "Endpoint Denial of Service",
+    "tactic": "Impact",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      }
+    ]
+  },
+  "FTP-Patator": {
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "tactic": "Credential Access",
+    "mitigations": [
+      {
+        "id": "M1036",
+        "name": "Account Use Policies"
+      }
+    ]
+  },
+  "SSH-Patator": {
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "tactic": "Credential Access",
+    "mitigations": [
+      {
+        "id": "M1036",
+        "name": "Account Use Policies"
+      }
+    ]
+  },
+  "DoS slowloris": {
+    "technique_id": "T1499",
+    "technique_name": "Endpoint Denial of Service",
+    "tactic": "Impact",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      }
+    ]
+  },
+  "DoS Slowhttptest": {
+    "technique_id": "T1499",
+    "technique_name": "Endpoint Denial of Service",
+    "tactic": "Impact",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      }
+    ]
+  },
+  "Bot": {
+    "technique_id": "T1071",
+    "technique_name": "Application Layer Protocol",
+    "tactic": "Command and Control",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      },
+      {
+        "id": "M1031",
+        "name": "Network Intrusion Prevention"
+      }
+    ]
+  },
+  "Web Attack - Brute Force": {
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "tactic": "Credential Access",
+    "mitigations": [
+      {
+        "id": "M1036",
+        "name": "Account Use Policies"
+      }
+    ]
+  },
+  "Web Attack - XSS": {
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      },
+      {
+        "id": "M1030",
+        "name": "Network Segmentation"
+      }
+    ]
+  },
+  "Infiltration": {
+    "technique_id": "T1071",
+    "technique_name": "Application Layer Protocol",
+    "tactic": "Command and Control",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      },
+      {
+        "id": "M1031",
+        "name": "Network Intrusion Prevention"
+      }
+    ]
+  },
+  "Web Attack - Sql Injection": {
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      },
+      {
+        "id": "M1030",
+        "name": "Network Segmentation"
+      }
+    ]
+  },
+  "Heartbleed": {
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "tactic": "Initial Access",
+    "mitigations": [
+      {
+        "id": "M1037",
+        "name": "Filter Network Traffic"
+      },
+      {
+        "id": "M1030",
+        "name": "Network Segmentation"
+      }
+    ]
+  }
+}
