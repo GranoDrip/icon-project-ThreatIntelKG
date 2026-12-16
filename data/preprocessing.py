@@ -1,15 +1,22 @@
+"""
+    In questo file si esegue il preprocessing del dataset
+    eliminando colonne superflue per la featureselection e addestramento dei modelli
+    e unendo i molteplici file del dataset in un unico file in formato parquet,
+    che è più leggero
+"""
+
 import numpy as np
 import pandas as pd
 from pathlib import Path
 from get_dataset import get_dataset
+from src.utils import RAW_DATASET_PATH,PREPROCESSED_PATH,CLEAN_DATASET_NAME
 
-# Controllo se è presente il dataset
-dataset_folder = Path("data/raw")
 
-if not dataset_folder.exists():
+if not RAW_DATASET_PATH.exists():
     print("Dataset non presente, avvio download...")
     get_dataset()
 
+# Colonne del dataset che non sono d'aiuto per la feature selection
 useless_cols = [
     "Flow ID",
     "Source IP",
@@ -19,9 +26,10 @@ useless_cols = [
     "Fwd Header Length.1",
 ]
 
+# Unisce TUTTI i file del dataset ripuliti
 dfs = []
 
-for file in dataset_folder.glob("*.csv"):
+for file in RAW_DATASET_PATH.glob("*.csv"):
     df = pd.read_csv(file, encoding="latin1", low_memory=False)
     df.columns = df.columns.str.strip()
     df = df.loc[:, ~df.columns.duplicated()]
@@ -42,11 +50,11 @@ porsia["Label"] = (
 )
 
 # Rimuovo eventuali righe con NaN e duplicati
-porsia = porsia.dropna().drop_duplicates().reset_index(drop=True)
+porsia = pd.DataFrame(porsia.dropna().drop_duplicates().reset_index(drop=True))
 
 print("Shape finale:", porsia.shape)
 print("Classi presenti:\n", porsia["Label"].value_counts())
 
-output_dir = Path("data/processed")
-output_dir.mkdir(parents=True, exist_ok=True)
-porsia.to_parquet(output_dir / "clean_dataset.parquet", index=False)
+# Serializzazione del dataset pulito
+PREPROCESSED_PATH.mkdir(parents=True, exist_ok=True)
+porsia.to_parquet(PREPROCESSED_PATH / CLEAN_DATASET_NAME, index=False)

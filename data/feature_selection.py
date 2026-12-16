@@ -1,26 +1,17 @@
 from pathlib import Path
 import json
-import joblib
 import pandas as pd
 from sklearn.ensemble import RandomForestRegressor
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from plots.plotting import plot_pesi_feature
-
-# --- CONFIGURAZIONE ---
-
-DATA_PATH = Path("data/processed/clean_dataset.parquet")
-OUTPUT_DIR = Path("data/features_selection")
-TOP_K = 4 
-RANDOM_STATE = 67
-
-# ----------------------
+from src.utils import *
 
 
 def feature_selection() -> None:    
 
     print("=== CARICAMENTO E SPLIT ===")
-    dataset = pd.read_parquet(DATA_PATH) # <--- LETTURA DEL DATASET
+    dataset = pd.read_parquet(CLEAN_DATASET_PATH) # <--- LETTURA DEL DATASET
     X = dataset.drop(columns=["Label"])
     y = dataset["Label"]
 
@@ -62,7 +53,7 @@ def feature_selection() -> None:
             continue  # Come nel paper, selezioniamo le feature distintive degli attacchi
 
         weights = (importances * class_means.loc[attack]).abs().sort_values(ascending=False)
-        top_features = weights.head(TOP_K)
+        top_features = weights.head(TOP_K_FEATURES)
         selected_features.update(top_features.index)
 
         for rank, (feat, weight) in enumerate(top_features.items(), start=1):
@@ -74,17 +65,17 @@ def feature_selection() -> None:
             })
 
     # --- SERIALIZZAZIONE RISULTATI ---
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    FEATURE_SELECTION_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     df_pesi = pd.DataFrame(records)
-    df_pesi.to_csv(OUTPUT_DIR / "feature_weights_table.csv", index=False)
+    df_pesi.to_csv(FEATURE_SELECTION_OUTPUT_DIR / "feature_weights_table.csv", index=False)
 
     selected_list = sorted(selected_features)
-    with open(OUTPUT_DIR / "selected_features.json", "w", encoding="utf-8") as f:
+    with open(FEATURE_SELECTION_OUTPUT_DIR / "selected_features.json", "w", encoding="utf-8") as f:
         json.dump(selected_list, f, indent=2)
 
     plot_pesi_feature(df_pesi)
 
-    print(f"Artefatti salvati in: {OUTPUT_DIR.resolve()}")
+    print(f"Artefatti salvati in: {FEATURE_SELECTION_OUTPUT_DIR.resolve()}")
 
 
 if __name__ == "__main__":
