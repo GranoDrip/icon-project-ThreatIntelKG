@@ -3,7 +3,11 @@
 from abc import ABC,abstractmethod
 import time
 import numpy as np
+from sklearn.base import BaseEstimator, ClassifierMixin
+from sklearn.pipeline import Pipeline
 # metriche di valutazione
+
+ModelType = ClassifierMixin | Pipeline
 
 class BaseClassifier(ABC):
     """Classe base astratta per i classificatori della pipeline IDS.
@@ -20,16 +24,24 @@ class BaseClassifier(ABC):
     def __init__(self, name: str, **params):
         self.name = name
         self.params = params
-        self.model = self._build_model(**params)
+        self.model: ModelType = self._build_model(**params)
 
     @abstractmethod
-    def _build_model(self,**params):
+    def _build_model(self,**params) -> ModelType:
         """Istanzia e restituisce il modello concreto con gli iperparametri forniti."""
         pass
 
-    def train(self,X_test,y_test) -> float:
+    def train(self,X_train,y_train) -> float:
         """Addestra il modello sui dati forniti e restituisce il tempo impiegato (s)."""
-        pass
+        
+        print(f"[{self.name}] Avvio training su {len(X_train)} righe...", flush=True)
+        start = time.perf_counter()
+        self.model.fit(X_train, y_train)
+        elapsed = time.perf_counter() - start
+        print(f"[{self.name}] Training completato in {elapsed:.2f}s", flush=True)
+        return elapsed
 
-    def evaluation():
+    def evaluation(self, X_test, y_test) -> dict:
+        """Qui vengono gestite le funzioni di valutazione"""
+        #NOTE: Lo implemento dopo
         pass
