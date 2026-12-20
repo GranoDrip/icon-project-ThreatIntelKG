@@ -1,0 +1,57 @@
+Attack,Rank,Feature,Weight
+Bot,1,Bwd Packet Length Std,0.075175
+Bot,2,Destination Port,0.02134
+Bot,3,Flow Bytes/s,0.019802
+Bot,4,PSH Flag Count,0.018471
+Brute Force,1,Bwd Packet Length Std,0.073628
+Brute Force,2,PSH Flag Count,0.03447
+Brute Force,3,Flow Bytes/s,0.024747
+Brute Force,4,Init_Win_bytes_forward,0.024084
+DDoS,1,Bwd Packet Length Std,0.370202
+DDoS,2,Average Packet Size,0.026742
+DDoS,3,Flow Bytes/s,0.023762
+DDoS,4,Destination Port,0.020815
+DoS GoldenEye,1,Bwd Packet Length Std,0.339665
+DoS GoldenEye,2,Flow Bytes/s,0.024738
+DoS GoldenEye,3,PSH Flag Count,0.022824
+DoS GoldenEye,4,Destination Port,0.020818
+DoS Hulk,1,Bwd Packet Length Std,0.389777
+DoS Hulk,2,Average Packet Size,0.028255
+DoS Hulk,3,Flow Bytes/s,0.024091
+DoS Hulk,4,Destination Port,0.020818
+DoS Slowhttptest,1,Bwd Packet Length Std,0.066341
+DoS Slowhttptest,2,PSH Flag Count,0.027625
+DoS Slowhttptest,3,Destination Port,0.020818
+DoS Slowhttptest,4,Init_Win_bytes_forward,0.019646
+DoS slowloris,1,Bwd Packet Length Std,0.078396
+DoS slowloris,2,Bwd IAT Mean,0.035418
+DoS slowloris,3,Flow Bytes/s,0.024135
+DoS slowloris,4,PSH Flag Count,0.022963
+FTP-Patator,1,Bwd Packet Length Std,0.078785
+FTP-Patator,2,Flow Bytes/s,0.02401
+FTP-Patator,3,Destination Port,0.020961
+FTP-Patator,4,PSH Flag Count,0.020412
+Heartbleed,1,Bwd Packet Length Std,0.435828
+Heartbleed,2,Total Length of Fwd Packets,0.093563
+Heartbleed,3,Average Packet Size,0.062127
+Heartbleed,4,Subflow Fwd Bytes,0.057559
+Infiltration,1,Total Length of Fwd Packets,3.127199
+Infiltration,2,Subflow Fwd Bytes,1.923816
+Infiltration,3,Bwd Packet Length Std,0.080825
+Infiltration,4,Flow Bytes/s,0.024323
+PortScan,1,Bwd Packet Length Std,0.080513
+PortScan,2,PSH Flag Count,0.038281
+PortScan,3,Flow Bytes/s,0.020316
+PortScan,4,Init_Win_bytes_forward,0.009566
+SSH-Patator,1,Bwd Packet Length Std,0.037126
+SSH-Patator,2,PSH Flag Count,0.034231
+SSH-Patator,3,Flow Bytes/s,0.024735
+SSH-Patator,4,Init_Win_bytes_forward,0.023887
+Sql Injection,1,Bwd Packet Length Std,0.03311
+Sql Injection,2,Flow Bytes/s,0.024745
+Sql Injection,3,Destination Port,0.020818
+Sql Injection,4,PSH Flag Count,0.012654
+XSS,1,Bwd Packet Length Std,0.074653
+XSS,2,PSH Flag Count,0.036334
+XSS,3,Init_Win_bytes_forward,0.025272
+XSS,4,Flow Bytes/s,0.024748

@@ -5,6 +5,9 @@ import time
 import numpy as np
 from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.pipeline import Pipeline
+import joblib
+from pathlib import Path
+
 # metriche di valutazione
 
 ModelType = ClassifierMixin | Pipeline
@@ -45,3 +48,15 @@ class BaseClassifier(ABC):
         """Qui vengono gestite le funzioni di valutazione"""
         #NOTE: Lo implemento dopo
         pass
+
+    def save(self, path: Path | str) -> None:
+        """Salva il modello addestrato su disco."""
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        joblib.dump(self.model, path)
+        print(f"[{self.name}] Modello salvato in {path}", flush=True)
+
+    def load(self, path: Path | str) -> None:
+        """Carica un modello salvato da disco."""
+        self.model = joblib.load(path)
+        print(f"[{self.name}] Modello caricato da {path}", flush=True)

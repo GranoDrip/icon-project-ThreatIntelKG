@@ -8,7 +8,7 @@
 import numpy as np
 import pandas as pd
 from pathlib import Path
-from get_dataset import get_dataset
+from data.get_dataset import get_dataset
 from src.utils import RAW_DATASET_PATH,PREPROCESSED_PATH,CLEAN_DATASET_NAME
 
 

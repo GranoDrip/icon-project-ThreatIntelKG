@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler, LabelEncoder
 from plots.plotting import plot_pesi_feature
 from src.utils import *
-
+import joblib
 
 def feature_selection() -> None:    
 
@@ -76,6 +76,7 @@ def feature_selection() -> None:
     plot_pesi_feature(df_pesi)
 
     print(f"Artefatti salvati in: {FEATURE_SELECTION_OUTPUT_DIR.resolve()}")
+
 
 
 if __name__ == "__main__":
