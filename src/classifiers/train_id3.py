@@ -1,15 +1,22 @@
-"""
-Addestramento e valutazione del classificatore Decision Tree.
+from sklearn.tree import DecisionTreeClassifier
+from .base_classifier import BaseClassifier, ModelType
+from src.training_evaluation import train_model_cv
+from src.utils import RANDOM_STATE
 
-1. Caricamento dei dati (processati)
-2. Addestramento del Decision Tree
-3. Valutazione e serializzazione del modello
 
-"""
+class ID3Classifier(BaseClassifier):
+    def __init__(self, **params):
+        super().__init__(name="ID3", **params)
 
-import json
-import time
-import pandas as pd
+    def _build_model(self, **params) -> ModelType:
+        default_params = {
+            "criterion": "entropy",
+            "random_state": RANDOM_STATE,
+        }
+        default_params.update(params)
+        return DecisionTreeClassifier(**default_params)
 
-from sklearn.tree import DecisionTreeClassifier 
 
+if __name__ == "__main__":
+    
+    train_model_cv(ID3Classifier)
