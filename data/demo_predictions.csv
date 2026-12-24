@@ -1,0 +1,9 @@
+flow_id,predicted_label,confidence_score
+demo_01,BENIGN,1.0000
+demo_02,DoS Hulk,0.9900
+demo_03,DDoS,1.0000
+demo_04,PortScan,0.9600
+demo_05,DoS GoldenEye,1.0000
+demo_06,FTP-Patator,1.0000
+demo_07,SSH-Patator,1.0000
+demo_08,Bot,0.9873

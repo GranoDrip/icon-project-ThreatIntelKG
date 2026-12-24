@@ -9,7 +9,7 @@ Addestramento e valutazione del classificatore Random Forest.
 
 from sklearn.ensemble import RandomForestClassifier
 from .base_classifier import BaseClassifier, ModelType
-from src.training_evaluation import train_model_cv
+from src.evaluation import train_model_cv
 from src.utils import RANDOM_STATE
 
 
