@@ -1,0 +1,305 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://example.org/ids-mitre-ontology.owl"
+         xmlns="http://example.org/ids-mitre-ontology.owl#">
+
+<owl:Ontology rdf:about="http://example.org/ids-mitre-ontology.owl"/>
+
+<owl:ObjectProperty rdf:about="#classifiedAs">
+  <rdfs:domain rdf:resource="#NetworkFlow"/>
+  <rdfs:range rdf:resource="#Attack"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mapsToTechnique">
+  <rdfs:domain rdf:resource="#Attack"/>
+  <rdfs:range rdf:resource="#M_Technique"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#belongsToTactic">
+  <rdfs:domain rdf:resource="#M_Technique"/>
+  <rdfs:range rdf:resource="#M_Tactic"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#mitigatedBy">
+  <rdfs:domain rdf:resource="#M_Technique"/>
+  <rdfs:range rdf:resource="#Mitigation"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#attackLabel">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Attack"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mitreId">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#M_Technique"/>
+  <rdfs:domain rdf:resource="#Mitigation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#mitreName">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#M_Tactic"/>
+  <rdfs:domain rdf:resource="#M_Technique"/>
+  <rdfs:domain rdf:resource="#Mitigation"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#confidenceScore">
+  <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#NetworkFlow"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#NetworkFlow">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Attack">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#M_Technique">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#M_Tactic">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Mitigation">
+  <rdfs:subClassOf rdf:resource="http://www.w3.org/2002/07/owl#Thing"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#Attack_DoS_Hulk">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1499"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DoS Hulk</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tactic_Impact">
+  <rdf:type rdf:resource="#M_Tactic"/>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Impact</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1499">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Impact"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1037"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1499</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Endpoint Denial of Service</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mitigation_M1037">
+  <rdf:type rdf:resource="#Mitigation"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M1037</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Filter Network Traffic</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_PortScan">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1046"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">PortScan</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tactic_Discovery">
+  <rdf:type rdf:resource="#M_Tactic"/>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Discovery</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1046">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Discovery"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1031"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1030"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1046</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network Service Discovery</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mitigation_M1031">
+  <rdf:type rdf:resource="#Mitigation"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M1031</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network Intrusion Prevention</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mitigation_M1030">
+  <rdf:type rdf:resource="#Mitigation"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M1030</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network Segmentation</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_DDoS">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1498"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DDoS</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1498">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Impact"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1037"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1498</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Network Denial of Service</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_DoS_GoldenEye">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1499"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DoS GoldenEye</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_FTP_Patator">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1110"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">FTP-Patator</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tactic_Credential_Access">
+  <rdf:type rdf:resource="#M_Tactic"/>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Credential Access</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1110">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Credential_Access"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1036"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1110</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brute Force</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Mitigation_M1036">
+  <rdf:type rdf:resource="#Mitigation"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">M1036</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Account Use Policies</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_SSH_Patator">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1110"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">SSH-Patator</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_DoS_slowloris">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1499"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DoS slowloris</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_DoS_Slowhttptest">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1499"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">DoS Slowhttptest</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_Bot">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1071"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Bot</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tactic_Command_and_Control">
+  <rdf:type rdf:resource="#M_Tactic"/>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Command and Control</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1071">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Command_and_Control"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1037"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1031"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1071</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Application Layer Protocol</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_Brute_Force">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1110"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Brute Force</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_XSS">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1190"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">XSS</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Tactic_Initial_Access">
+  <rdf:type rdf:resource="#M_Tactic"/>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Initial Access</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Technique_T1190">
+  <rdf:type rdf:resource="#M_Technique"/>
+  <belongsToTactic rdf:resource="#Tactic_Initial_Access"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1037"/>
+  <mitigatedBy rdf:resource="#Mitigation_M1030"/>
+  <mitreId rdf:datatype="http://www.w3.org/2001/XMLSchema#string">T1190</mitreId>
+  <mitreName rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Exploit Public-Facing Application</mitreName>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_Infiltration">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1071"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Infiltration</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_Sql_Injection">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1190"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Sql Injection</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Attack_Heartbleed">
+  <rdf:type rdf:resource="#Attack"/>
+  <mapsToTechnique rdf:resource="#Technique_T1190"/>
+  <attackLabel rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Heartbleed</attackLabel>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_001">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_DoS_Hulk"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.97</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_002">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_Bot"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.94</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_003">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_PortScan"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.88</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_004">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_DDoS"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.99</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_006">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_FTP_Patator"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.92</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_007">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_SSH_Patator"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.95</confidenceScore>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Flow_flow_008">
+  <rdf:type rdf:resource="#NetworkFlow"/>
+  <classifiedAs rdf:resource="#Attack_DoS_Hulk"/>
+  <confidenceScore rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">0.85</confidenceScore>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>

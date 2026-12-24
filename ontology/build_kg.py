@@ -28,14 +28,17 @@ def _sanitize_iri_name(value: str) -> str:
 
 
 def populate_knowledge_graph(
-    mapping_path: Union[str, Path] = "mitre_mapping.json",
-    predictions_path: Union[str, Path] = "predictions.csv",
+    # TODO: Metterci delle costanti
+    mapping_path: Union[str, Path] = "data/mitre_mapping.json",
+    predictions_path: Union[str, Path] = "data/predictions.csv",
     output_path: Union[str, Path] = "ontology/populated_kg.owl",
     skip_benign: bool = True,
 ) -> Path:
     """Popola il Knowledge Graph unendo mitre_mapping.json e predictions.csv."""
-    mapping_file = Path(mapping_path)
-    predictions_file = Path(predictions_path)
+
+    mapping_file = Path(mapping_path) # File con tutti gli attacchi rilevati (mitre_mapping.json)
+
+    predictions_file = Path(predictions_path) # File generato dai / dal modello con le predizioni su che tipo di attacco si tratta
 
     with mapping_file.open("r", encoding="utf-8") as f:
         mitre_mapping: Dict[str, dict] = json.load(f)
@@ -112,6 +115,7 @@ def populate_knowledge_graph(
         flows_created = 0
         skipped_unknown_labels = set()
 
+        # CHE COSA CAZZO VUOL DIRE STA ROBA
         with predictions_file.open("r", encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f)
             for row in reader:

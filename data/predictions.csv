@@ -1,0 +1,9 @@
+flow_id,predicted_label,confidence_score
+flow_001,DoS Hulk,0.97
+flow_002,Bot,0.94
+flow_003,PortScan,0.88
+flow_004,DDoS,0.99
+flow_005,BENIGN,0.99
+flow_006,FTP-Patator,0.92
+flow_007,SSH-Patator,0.95
+flow_008,DoS Hulk,0.85
