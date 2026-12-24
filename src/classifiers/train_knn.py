@@ -1,6 +1,6 @@
 from sklearn.neighbors import KNeighborsClassifier
 from .base_classifier import BaseClassifier, ModelType
-from src.training_evaluation import train_model_cv
+from src.evaluation import train_model_cv
 
 class KNNClassifier(BaseClassifier):
     def __init__(self, **params):

@@ -17,7 +17,7 @@ from typing import Dict, Union
 
 from owlready2 import Thing
 
-import ontology_schema
+from ontology import ontology_schema
 
 
 def _sanitize_iri_name(value: str) -> str:

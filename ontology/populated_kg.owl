@@ -36,16 +36,16 @@
 
 <owl:DatatypeProperty rdf:about="#mitreId">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
-  <rdfs:domain rdf:resource="#M_Technique"/>
   <rdfs:domain rdf:resource="#Mitigation"/>
+  <rdfs:domain rdf:resource="#M_Technique"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
 </owl:DatatypeProperty>
 
 <owl:DatatypeProperty rdf:about="#mitreName">
   <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+  <rdfs:domain rdf:resource="#Mitigation"/>
   <rdfs:domain rdf:resource="#M_Tactic"/>
   <rdfs:domain rdf:resource="#M_Technique"/>
-  <rdfs:domain rdf:resource="#Mitigation"/>
   <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
 </owl:DatatypeProperty>
 
